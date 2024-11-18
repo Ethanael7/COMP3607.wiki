@@ -1,6 +1,6 @@
 # ANALYSIS:
 
-## MAJOR REQUIREMENTS AND USE CASE
+## MAJOR REQUIREMENTS
 ### Functional Requirements: 
 1.File Upload
     The system must allow students to upload ZIP files containing their assignment submissions.
