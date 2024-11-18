@@ -1,5 +1,5 @@
 # DESIGN
-## Design pattern used:
+##DESIGN PATTERN USED
 Strategy - This is a behavioral design pattern, the automated judge system implements the Strategy Pattern to handle different evaluation strategies for Java programs. This pattern allows the system to define a family of algorithms, encapsulate each one, and make them interchangeable without altering the context in which they are used.
 
 ##CONFORMANCE TO SOLID PRINCIPALS
