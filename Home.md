@@ -1,4 +1,4 @@
-**# Table Of Contents**
+# TABLE OF CONTENTS
 
 ## Introduction
 ### Group Members
