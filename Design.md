@@ -27,7 +27,7 @@ Dependency Inversion Principle (DIP):
 High-level components rely on abstractions, such as the TestStrategy interface, rather than concrete implementations. This promotes flexibility, reduces coupling, and allows the system to adapt to changes in lower-level components seamlessly.
 
 ## CLASS DIAGRAM
-![](https://drive.google.com/file/d/1qhjJ6wwm7tDBMVdV9XcDekGjpYpcRtya/view)
+![Class Diagram Link](https://drive.google.com/file/d/1qhjJ6wwm7tDBMVdV9XcDekGjpYpcRtya/view)
 
 ## CODE APPLICATION SNIPPETS
 The following shows our most prominent design pattern being used; the strategy pattern. There is also supporting code to showcase the functionality of the file acceptance and processing aspect of the project.
