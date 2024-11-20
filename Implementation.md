@@ -4,6 +4,8 @@
 3. Open in VS studio code.
 4. Load all Java files. 
 5. Enter the Main.Java file and utilize the run button to run the application.
+6. Enter Student Name.
+7. Enter Student ID.
 6. Enter the zip file name you would like to test.
 7. Enter the directory for which you'd like the output to be sent in the format of 'output_dir'.
 
