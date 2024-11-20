@@ -10,7 +10,7 @@
 7. Enter the directory for which you'd like the output to be sent in the format of 'output_dir'.
 
 # SETUP REQUIREMENTS
-1.Ensure the Java Extension pack is downloaded in VS Code in the machine of use.
-2.Ensure Maven for Java is Downloaded and set up correctly.
-3.Ensure the file submission is a _zip folder_ containing _five java files_.
+1. Ensure the Java Extension pack is downloaded in VS Code in the machine of use.
+2. Ensure Maven for Java is Downloaded and set up correctly.
+3. Ensure the file submission is a _zip folder_ containing _five java files_.
 
