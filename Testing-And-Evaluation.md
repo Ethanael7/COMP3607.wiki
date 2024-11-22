@@ -52,22 +52,7 @@ Expected Output: Feedback provided for each case, including points for correct r
 
 
 ## Test Suites
-1. File Validation Suite
-Combines tests for file naming, file count, and file type validation.
-Ensures only correctly formatted ZIP files with .java files proceed.
-
-2. Compilation Suite
-Includes tests for compiling valid and invalid .java files.
-Verifies that the system appropriately reports errors.
-
-3. Evaluation Suite
-Covers correctness, boundary, and error tests for submitted programs.
-Ensures that the system evaluates programs accurately across all scenarios.
-
-4. Feedback Suite
-Tests the generation of feedback messages for passed/failed test cases.
-Verifies that suggestions are meaningful and accurate.
-
+The TestSuite class serves as a framework for organizing and executing multiple tests systematically. It allows for the dynamic addition of test cases through the `addTest` method, enabling flexibility and extensibility without modifying existing logic. Using the `runTests` method, it iterates over all added tests, executing each one on a specified `ChatBot` instance (or similar object) using the `TestStrategy` interface. The outcomes of these tests, encapsulated as `TestResult` objects, are collected into a list for easy evaluation and reporting. By leveraging the **Strategy Pattern**, where each `TestStrategy` defines a distinct test case, the design promotes modularity, scalability, and adherence to principles like SRP and OCP. This makes the **TestSuite** a key component for managing and automating test execution within the system.
 
 
 # DEMO VIDEO LINK
