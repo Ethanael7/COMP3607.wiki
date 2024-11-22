@@ -1,5 +1,5 @@
 # DESIGN
-## DESIGN PATTERN USED
+## DESIGN PATTERNS USED
 While multiple were used, the main pattern was:
 Strategy - This is a behavioral design pattern that enables a system to define a family of algorithms, encapsulate each one, and make them interchangeable. This automated judge system implements this pattern to handle different evaluation strategies for Java programs, such as testing correct outputs, edge cases, and error handling.
 
