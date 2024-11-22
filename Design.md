@@ -33,12 +33,14 @@ https://drive.google.com/file/d/1qhjJ6wwm7tDBMVdV9XcDekGjpYpcRtya/view
 The following shows our most prominent design pattern being used; the strategy pattern. There is also supporting code to showcase the functionality of the file acceptance and processing aspect of the project.
 
 ### Strategy Interface      Done by Ethanael St John
+Interface to run tests
 public interface TestStrategy {
     TestResult runTest(ChatBot bot);
 }
 
 ### Concrete Strategies      Done by Ethanael St John
 Snippet 1
+Add chatbots that is the same as being generated.
 public class ChatBotPlatformTest implements TestStrategy {
     private static final String EXPECTED_FILES[] = {"ChatBotPlatform.java"};
 
@@ -75,6 +77,7 @@ public class ChatBotPlatformTest implements TestStrategy {
 
 
 Snippet 2
+Takes all chatbot files and ensures all are present.
 public class ChatBotSimulationTest implements TestStrategy {
     
     private static final String EXPECTED_FILES[] = {"ChatBot.java", "ChatBotPlatform.java", "ChatBotGenerator.java"};
@@ -110,6 +113,7 @@ public class ChatBotSimulationTest implements TestStrategy {
 }
 
 Snippet 3
+Generates the tests to assign marks
 public class ChatBotGeneratorTest implements TestStrategy {
     private static final String EXPECTED_FILES[] = {"ChatBotGenerator.java"};
 
@@ -140,6 +144,7 @@ public class ChatBotGeneratorTest implements TestStrategy {
 }
 
 Snippet 4
+Testing the chatbots
 public class ChatBotTest implements TestStrategy {
     private static final String EXPECTED_FILES[] = {"ChatBot.java"}; 
 
@@ -256,6 +261,7 @@ public class TestResult {
 }
 
 ### Client Class     Done by : Ethanael St John, Tamia Williams, Shaynelle Edwards
+Test to ensure project works
 public class Main {
     public static void main(String[] args) {
         ChatBotPlatform platform = new ChatBotPlatform();
@@ -289,6 +295,7 @@ public class Main {
 ### File Functionality
 
 Snippet 1
+Handles submissions using the score calculator and Report Generator classes
 public class SubmissionHandler {      Done by Ethanael St John
 
     private ScoreCalculator scoreCalculator;
@@ -335,6 +342,7 @@ public class SubmissionHandler {      Done by Ethanael St John
     }
 
 Snippet 2
+Extracts zipped files
 public class FileExtractor {     Done By Tamia Williams
 
     public void extractZipFile(String zipFilePath, String destDir) throws IOException {
@@ -365,6 +373,7 @@ public class FileExtractor {     Done By Tamia Williams
 }
 
 Snippet 3
+Utilizes file extractor functionality and java file validator 
 public class FileProcessor {   Done by Tamia Williams
 
     private FileExtractor zipFileExtractor;
@@ -401,7 +410,87 @@ public class FileProcessor {   Done by Tamia Williams
     }
 }
 
-Snippet 4
+Snippet 4  Done by Ethanael St John
+Ensure the java files are passing
+public class FileExtractorTest {
+
+    public static void main(String[] args) {
+        
+        TestData testData = new TestData(
+            "Check Java Files",
+            Arrays.asList("invalid.java", "missing.txt"), 
+            Arrays.asList("Student1.java", "Student2.java") 
+        );
+
+       
+        String zipFilePath = "path_to_test_zip_file.zip"; 
+        String outputDirectory = "output_test_dir"; 
+
+        try {
+         
+            FileExtractor fileExtractor = new FileExtractor();
+            JavaFileValidator fileValidator = new JavaFileValidator();
+
+            
+            System.out.println("Extracting ZIP file...");
+            fileExtractor.extractZipFile(zipFilePath, outputDirectory);
+
+          
+            System.out.println("\nTesting boundary values...");
+            for (String expectedFile : testData.getBoundaryValues()) {
+                File file = new File(outputDirectory + File.separator + expectedFile);
+                if (file.exists()) {
+                    System.out.println("PASS: File " + expectedFile + " extracted successfully.");
+                } else {
+                    System.out.println("FAIL: File " + expectedFile + " not found.");
+                }
+            }
+
+         
+            System.out.println("\nTesting invalid inputs...");
+            for (String invalidFile : testData.getInvalidInputs()) {
+                File file = new File(outputDirectory + File.separator + invalidFile);
+                if (file.exists()) {
+                    System.out.println("FAIL: Unexpected file found: " + invalidFile);
+                } else {
+                    System.out.println("PASS: No invalid file found for " + invalidFile + ".");
+                }
+            }
+
+           
+            System.out.println("\nValidating Java files...");
+            File outputDir = new File(outputDirectory);
+            boolean validationResult = fileValidator.validateJavaFiles(outputDir);
+            if (validationResult) {
+                System.out.println("PASS: All extracted files are valid Java files.");
+            } else {
+                System.out.println("FAIL: Invalid files detected during validation.");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error during testing: " + e.getMessage());
+        } finally {
+            
+            deleteDirectory(new File(outputDirectory));
+        }
+    }
+
+    
+    private static void deleteDirectory(File directory) {
+        File[] allContents = directory.listFiles();
+        if (allContents != null) {
+            for (File file : allContents) {
+                deleteDirectory(file);
+            }
+        }
+        directory.delete();
+    }
+}
+
+
+### Supporting Code
+Snippet 1
+Sets the results of tests
 public class TestResult {   Done by Ethanael St John
     private boolean success;
     private String message;
@@ -437,4 +526,201 @@ public class TestResult {   Done by Ethanael St John
         this.marks = marks;
     }
 }
+
+Snippet 2   Done by Ethaneal St John
+Contains assignment answers.
+public class ChatBot {
+    private String chatBotName;
+    private int numResponsesGenerated;
+    static final int messageLimit = 10;
+    static int messageNumber = 0;
+    private int LLMCode;
+   
+
+
+    public ChatBot() {
+        this.LLMCode = 1;
+        this.chatBotName = ChatBotGenerator.generateChatBotLLM(this.LLMCode);
+    }
+   
+    public ChatBot(int LLMCode) {
+        this.LLMCode = LLMCode;
+        this.chatBotName = ChatBotGenerator.generateChatBotLLM(LLMCode);
+    }
+
+    
+    public String getName() {
+        return this.chatBotName;
+    }
+
+    public int getLLMCode(){
+        return this.LLMCode;
+    }
+
+    
+    public String generateResponse() {
+        messageNumber++;
+        numResponsesGenerated++;
+        return "Response from " + chatBotName + ": Message " + messageNumber;
+    }
+
+    
+    public int getNumResponsesGenerated() {
+        return numResponsesGenerated;
+    }
+
+    @Override
+    public String toString() {
+        return "ChatBot: " + chatBotName + ", Responses: " + numResponsesGenerated;
+    }
+}
+
+Snippet 2 Done By Ethanael St John
+Holds the answers for the assignment
+public class ChatBotGenerator {
+    // Generate ChatBot based on LLM Code
+    public static String generateChatBotLLM(int LLMCode) {
+        switch (LLMCode) {
+            case 1: return "LLaMa";
+            case 2: return "Mistral7B";
+            case 3: return "Bard";
+            case 4: return "Claude";
+            case 5: return "Solar";
+            default: return "ChatGPT-3.5"; // Default LLM
+        }
+    }
+}
+
+Snippet 3  Done By Ethanael St John
+Holds the chatbot platform Information needed to grade assignment
+public class ChatBotPlatform {
+    private ArrayList<ChatBot> bots;
+
+    
+    public ChatBotPlatform() {
+        bots = new ArrayList<>();
+    }
+
+    public boolean addChatBot(int LLMCode) {
+        if (getTotalNumMessagesRemaining() > 0) {
+            ChatBot newBot = new ChatBot(LLMCode);
+            bots.add(newBot);
+            return true;
+        }
+        return false;  
+    }
+
+  
+    public int getNumResponsesGenerated() {
+        int totalResponses = 0;
+        for (ChatBot bot : bots) {
+            totalResponses += bot.getNumResponsesGenerated();
+        }
+        return totalResponses;
+    }
+
+ 
+    public int getTotalNumMessagesRemaining() {
+        return ChatBot.messageLimit - ChatBot.messageNumber;
+    }
+
+    public boolean limitReached() {
+        return ChatBot.messageNumber >= ChatBot.messageLimit;
+    }
+
+
+    public String prompt(String requestMessage) {
+        if (limitReached()) {
+            return "Daily Limit Reached. Wait 24 hours to resume chatbot usage";
+        } else {
+            return bots.get(0).generateResponse();  
+        }
+    }
+
+    public List<ChatBot> getChatBotList() {
+    return bots; 
+    }
+}
+
+Snippet 4   Done By Ethanael St John
+Generates the report
+public class ReportGenerator {
+    
+    public void generateReport(String testName, int score) {
+       
+        System.out.println("Generating report...");
+        System.out.println("Test Name: " + testName);
+        System.out.println("Score: " + score);
+        System.out.println("PDF Generated (simulated)");
+    }
+
+    public void generateSummaryReport(int totalChatBotScore, int totalPlatformScore) {
+        System.out.println("Generating Summary Report...");
+        System.out.println("Total ChatBot Score: " + totalChatBotScore);
+        System.out.println("Total ChatBotPlatform Score: " + totalPlatformScore);
+        System.out.println("PDF Generated (simulated)");
+    }
+}
+
+
+Snippet 5    Done by Ethanael St John
+Calculates the total for each assignement
+public class ScoreCalculator {
+    public int calculateScore(List<TestResult> testResults) {
+        int totalMarks = 0;
+        for (TestResult result : testResults) {
+
+            totalMarks += result.getMarks();
+        }
+        return totalMarks;
+    }
+}
+
+Snippet 6   Done By Ethanael St John
+
+class TestData {
+Tests files and ensure they work
+    private final String testName;
+    private final List<String> invalidInputs;
+    private final List<String> boundaryValues;
+
+    public TestData(String testName, List<String> invalidInputs, List<String> boundaryValues) {
+        this.testName = testName;
+        this.invalidInputs = invalidInputs;
+        this.boundaryValues = boundaryValues;
+    }
+
+    public String getTestName() {
+        return testName;
+    }
+
+    public List<String> getInvalidInputs() {
+        return invalidInputs;
+    }
+
+    public List<String> getBoundaryValues() {
+        return boundaryValues;
+    }
+}
+
+Snippet 7    Done by Ethanael St John
+Tests the overall functionality of the project
+public class TestSuite {
+    private List<TestStrategy> tests = new ArrayList<>();
+
+    public void addTest(TestStrategy test) {
+        tests.add(test);
+    }
+
+    public List<TestResult> runTests(ChatBot bot) {
+        List<TestResult> results = new ArrayList<>();
+        for (TestStrategy test : tests) {
+            results.add(test.runTest(bot));
+        }
+        return results;
+    }
+}
+
+
+
 
